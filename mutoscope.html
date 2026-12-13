@@ -7,20 +7,20 @@
 <meta name="theme-color" content="#05070d">
 <meta name="color-scheme" content="dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Turnstile — Visual Project Review Demo | AskZAZ</title>
-<meta name="description" content="A visual way to lay out, track, and review active projects without drowning in nested folders or sprawling spreadsheets.">
-<link rel="canonical" href="https://askzaz.com/turnstile-demo/">
+<title>Mutoscope — Single-File 3D Rotating Card-Deck Project Tracker | AskZAZ</title>
+<meta name="description" content="Mutoscope: a single-file HTML 3D rotating card-deck project tracker you can run locally in your browser with zero dependencies.">
+<link rel="canonical" href="https://askzaz.com/mutoscope-demo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AskZAZ">
-<meta property="og:url" content="https://askzaz.com/turnstile-demo/">
-<meta property="og:title" content="Turnstile — Visual Project Review Demo | AskZAZ">
+<meta property="og:url" content="https://askzaz.com/mutoscope-demo/">
+<meta property="og:title" content="Mutoscope — 3D Rotating Card-Deck Project Tracker">
 <meta property="og:description" content="A visual way to lay out, track, and review active projects without drowning in nested folders or sprawling spreadsheets.">
-<meta property="og:image" content="https://askzaz.com/lab/og/turnstile-share-1200x630.png">
+<meta property="og:image" content="https://askzaz.com/lab/og/mutoscope-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@ZAZSBRAIN">
-<meta name="twitter:title" content="Turnstile — Visual Project Review Demo | AskZAZ">
+<meta name="twitter:title" content="Mutoscope — 3D Rotating Card-Deck Project Tracker">
 <meta name="twitter:description" content="A visual way to lay out, track, and review active projects without drowning in nested folders or sprawling spreadsheets.">
-<meta name="twitter:image" content="https://askzaz.com/lab/og/turnstile-share-1200x630.png">
+<meta name="twitter:image" content="https://askzaz.com/lab/og/mutoscope-og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305070d'/%3E%3Cellipse cx='32' cy='36' rx='24' ry='9' fill='none' stroke='%23d8b36a' stroke-width='3'/%3E%3Ccircle cx='32' cy='22' r='7' fill='%23d8b36a'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -256,8 +256,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;bo
 
 <header class="header">
     <div class="brand">
-        <h1>Turnstile</h1>
-        <div>Project Turnstile</div>
+        <h1>Mutoscope</h1>
+        <div>Project Mutoscope</div>
     </div>
     <div class="stats" id="stats" aria-label="Project counters">
         <div class="stat"><b id="cTotal">0</b><span>Projects</span></div>
@@ -358,7 +358,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;bo
         <div class="menu-list">
             <button type="button" class="modal-btn" id="mExport">Export JSON<small>Save all projects (and Deleted) to a file</small></button>
             <button type="button" class="modal-btn" id="mImport">Import JSON&hellip;<small>Load a file you exported earlier</small></button>
-            <button type="button" class="modal-btn" id="mDlExamples">Download app<small>Get turnstile.html with the example projects &mdash; one file, works offline</small></button>
+            <button type="button" class="modal-btn" id="mDlExamples">Download app<small>Get mutoscope.html with the example projects &mdash; one file, works offline</small></button>
             <button type="button" class="modal-btn" id="mDlData">Download app with my projects<small>Same file, with your current projects built in</small></button>
             <button type="button" class="modal-btn danger" id="mReset">Reset to example projects<small>Replace everything here with the examples</small></button>
         </div>
@@ -380,7 +380,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;bo
 <div class="panel" id="deletedView" role="dialog" aria-modal="true" aria-labelledby="delTitle">
     <div class="panel-head">
         <div><h1 id="delTitle">Deleted Projects</h1><div class="sub">Soft-delete archive &mdash; restore a project or remove it for good.</div></div>
-        <button class="header-btn" type="button" id="delBack">&larr; Project Turnstile</button>
+        <button class="header-btn" type="button" id="delBack">&larr; Project Mutoscope</button>
     </div>
     <div class="panel-body"><main id="delList"></main></div>
 </div>
@@ -399,7 +399,7 @@ var PRISTINE = '<!doctype html>\n' + document.documentElement.outerHTML;
    DATA
    ========================================================= */
 /* Storage key intentionally stays 'orbit.projects.v1' so returning visitors keep their saved projects
-   and the Departure Board keeps reading the same data after the Orbit -> Turnstile rename. */
+   and the Departure Board keeps reading the same data after the earlier renames (now Mutoscope). */
 var STORAGE_KEY = 'orbit.projects.v1';
 var STATUSES = ['Idea','Ready','In Progress','Blocked','Done'];
 var PRIORITIES = ['Low','Medium','High'];
@@ -1136,15 +1136,15 @@ function downloadBlob(name, text, type){
     setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 1500);
 }
 function exportJSON(){
-    var data = {app:'turnstile', version:1, exported_at:nowISO(), projects:state.projects, deleted:state.deleted};
-    downloadBlob('turnstile-projects-' + todayISO() + '.json', JSON.stringify(data, null, 2) + '\n', 'application/json');
+    var data = {app:'mutoscope', version:1, exported_at:nowISO(), projects:state.projects, deleted:state.deleted};
+    downloadBlob('mutoscope-projects-' + todayISO() + '.json', JSON.stringify(data, null, 2) + '\n', 'application/json');
     toast('Exported ' + state.projects.length + ' project' + (state.projects.length === 1 ? '' : 's') + '.');
 }
 function importFromText(text){
     var parsed;
     try { parsed = JSON.parse(text); } catch(e){ toast('That file is not valid JSON.'); return Promise.resolve(); }
     var inc = sanitizeState(parsed);
-    if (!inc){ toast('That file does not look like a Turnstile export.'); return Promise.resolve(); }
+    if (!inc){ toast('That file does not look like a Mutoscope export.'); return Promise.resolve(); }
     var msg = inc.projects.length + ' project' + (inc.projects.length === 1 ? '' : 's') + ' and ' + inc.deleted.length + ' deleted found.\n\nReplace everything here, or add them to what you already have?';
     return ask('Import projects', msg, [
         {label:'Cancel', value:null},
@@ -1184,8 +1184,8 @@ function buildAppHTML(withData){
     return PRISTINE.replace(re, function(m, a, b){ return a + payload + b; });
 }
 function downloadApp(withData){
-    downloadBlob('turnstile.html', buildAppHTML(withData), 'text/html');
-    toast(withData ? 'Downloaded turnstile.html with your projects built in.' : 'Downloaded turnstile.html with the example projects.');
+    downloadBlob('mutoscope.html', buildAppHTML(withData), 'text/html');
+    toast(withData ? 'Downloaded mutoscope.html with your projects built in.' : 'Downloaded mutoscope.html with the example projects.');
 }
 function resetExamples(){
     ask('Reset to example projects?', 'This replaces all projects here (including Deleted) with the examples. Export first if you want to keep your current ones.',
@@ -1256,7 +1256,7 @@ function wire(){
         r.readAsText(f);
     });
     $('footDownload').addEventListener('click', function(){
-        ask('Download Turnstile', 'You get one file, turnstile.html. Open it in any browser, online or offline. Nothing is sent anywhere.\n\nShould it come with the example projects or with your current projects?', [
+        ask('Download Mutoscope', 'You get one file, mutoscope.html. Open it in any browser, online or offline. Nothing is sent anywhere.\n\nShould it come with the example projects or with your current projects?', [
             {label:'Cancel', value:null},
             {label:'My projects', value:'data'},
             {label:'Examples', value:'examples', cls:'primary'}
