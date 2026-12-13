@@ -18,8 +18,9 @@ Also live at https://askzaz.com/turnstile-demo/
 
 ## Features
 
+- Track each project's status, priority, due date, and next action on its card
 - Drag, flick or use the arrow keys to rotate the deck
-- Add, edit and delete projects, with restore from Deleted
+- Add, edit, and soft-delete projects, with restore from Deleted
 - Import and export your projects as JSON
 - Download the app with or without your projects
 - Works on iPad and phone
