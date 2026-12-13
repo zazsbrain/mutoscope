@@ -34,7 +34,7 @@ Download `mutoscope.html` and open it in any modern browser. There's nothing to 
 
 Your projects are stored in your browser's `localStorage`. Nothing is sent to a server. The file ships with a strict Content Security Policy (`default-src 'none'`), so it makes no network requests and has no trackers. Export JSON regularly to keep a backup.
 
-If you used an earlier version (called Orbit, then Turnstile), your projects carry over automatically in the same browser.
+If you used an earlier version, your projects carry over automatically in the same browser.
 
 ## Credits
 
