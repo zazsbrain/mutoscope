@@ -1,0 +1,22 @@
+name: Feature idea
+description: Suggest an improvement that fits Mutoscope's single-file, local-first design.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Mutoscope is intentionally a single HTML file with no backend, no accounts, no external dependencies, and zero network requests (`CSP: default-src 'none'`). Ideas that keep it fast and self-contained are the best fit.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Tell us what you are trying to do and where Mutoscope gets in your way.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed idea
+      description: How should it work on desktop, iPad, and phone?
+    validations:
+      required: true

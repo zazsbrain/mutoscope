@@ -1,0 +1,44 @@
+name: Bug report
+description: Report something broken or behaving unexpectedly in Mutoscope.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not paste private project data or personal details.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device and browser
+      options:
+        - Desktop — Chrome / Chromium
+        - Desktop — Safari
+        - Desktop — Firefox
+        - iPad — Safari / Chrome
+        - iPhone — Safari / Chrome
+        - Android — Chrome / Firefox
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe what went wrong and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open mutoscope.html
+        2. Click ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Extra details (optional)
+      description: Screenshot, browser version, or sanitized example JSON if helpful.

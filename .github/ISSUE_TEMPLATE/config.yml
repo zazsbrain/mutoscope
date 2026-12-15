@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Try the live Mutoscope demo (AskZAZ)
+    url: https://askzaz.com/mutoscope-demo/
+    about: Open Mutoscope right in your browser with 10 example projects.
+  - name: Try on GitHub Pages
+    url: https://zazsbrain.github.io/mutoscope/
+    about: Mirror of the standalone mutoscope.html app on GitHub Pages.
