@@ -30,6 +30,22 @@ Also live at https://askzaz.com/mutoscope-demo/
 
 Download `mutoscope.html` and open it in any modern browser. There's nothing to install.
 
+## Starter decks
+
+Free, ready-to-import decks to get you started. Each one is a JSON file with 8 example projects you can edit, rename or delete to make it your own.
+
+| Deck | What it's for | Download |
+| --- | --- | --- |
+| Product Launch | Take a product from working prototype and beta testing through pricing, packaging, launch day and post-launch support | [product-launch.json](decks/product-launch.json) |
+| Home Project Planner | Plan practical home projects like patio lights, pantry shelves, a garage workbench, drip irrigation and seasonal maintenance | [home-project-planner.json](decks/home-project-planner.json) |
+| Reading List | Track well-known books on design, engineering, systems, biography and habits, with a key takeaway and next chapters for each | [reading-list.json](decks/reading-list.json) |
+| Personal Goals | Balance goals across fitness, learning a skill, a creative side project, finances, paperwork and daily habits | [personal-goals.json](decks/personal-goals.json) |
+
+**How to load one**
+
+1. Download the deck's JSON file.
+2. In Mutoscope, click **Data**, then **Import JSON…**, choose the file, and pick **Replace all** (or **Add to mine** to keep your current projects).
+
 ## Your data
 
 Your projects are stored in your browser's `localStorage`. Nothing is sent to a server. The file ships with a strict Content Security Policy (`default-src 'none'`), so it makes no network requests and has no trackers. Export JSON regularly to keep a backup.
