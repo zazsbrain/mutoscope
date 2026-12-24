@@ -1,0 +1,58 @@
+name: Share how you use it
+description: Show us the projects and decks you keep in Mutoscope, or suggest a new starter deck.
+title: "[My deck]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We'd love to see what you build with Mutoscope. Share your projects, a starter deck you made your own, or an idea for a new starter deck.
+
+        **Please leave out private details** in any screenshot or deck you share.
+  - type: textarea
+    id: what-you-track
+    attributes:
+      label: What projects do you keep in Mutoscope?
+      description: For example a product launch, home projects, a reading list, personal goals, client work, or something else.
+      placeholder: "I use Mutoscope to keep track of ..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: starter-decks
+    attributes:
+      label: Have you tried a starter deck? (optional)
+      options:
+        - label: Product Launch
+        - label: Home Project Planner
+        - label: Reading List
+        - label: Personal Goals
+        - label: I made my own deck
+  - type: textarea
+    id: deck-idea
+    attributes:
+      label: A new starter deck idea (optional)
+      description: What would a helpful new starter deck be about, and what 6 to 10 example projects would it include?
+    validations:
+      required: false
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you use Mutoscope? (optional)
+      options:
+        - GitHub Pages demo at https://zazsbrain.github.io/mutoscope/
+        - askzaz.com demo at https://askzaz.com/mutoscope-demo/
+        - Downloaded mutoscope.html, opened offline
+    validations:
+      required: false
+  - type: textarea
+    id: likes-and-wishes
+    attributes:
+      label: What do you like most, and what do you wish it did? (optional)
+    validations:
+      required: false
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or deck (optional)
+      description: Drag a screenshot into this box. If you want to share a deck, export it as JSON (Data → Export JSON) and attach the file here, after checking it has nothing private in it.
+    validations:
+      required: false
