@@ -4,6 +4,8 @@
 
 ### [▶ Try it live](https://zazsbrain.github.io/mutoscope/) · [⬇ Download mutoscope.html](https://raw.githubusercontent.com/zazsbrain/mutoscope/main/mutoscope.html)
 
+**[Printable quick-start cheat sheet (1-page PDF)](docs/mutoscope-quick-start.pdf)**
+
 Also live at https://askzaz.com/mutoscope-demo/
 
 ![Mutoscope cards rotating](screenshots/mutoscope-demo.gif)
